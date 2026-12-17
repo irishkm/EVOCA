@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EVOCA – Where Every Memory Matters</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ───────────────── LANDING PAGE ───────────────── -->
+  <div id="landing-page" class="page active">
+    <header class="landing-header">
+      <div class="logo">evoca</div>
+    </header>
+    <main class="hero">
+      <div class="hero-text">
+        <h1>where every<br>memory matters.</h1>
+        <p>Designed with compassion and care, empowering Alzheimer's patients to navigate life with confidence.</p>
+        <button class="btn-primary" onclick="enterApp()">Get Started <span>›</span></button>
+      </div>
+      <div class="hero-art">
+        <div class="hero-illustration">
+          <div class="fish-container">
+            <div class="fish fish-1">🐠</div>
+            <div class="fish fish-2">🐟</div>
+            <div class="fish fish-3">🐡</div>
+            <div class="fish fish-4">🐟</div>
+            <div class="fish fish-5">🐠</div>
+            <div class="fish fish-6">🐟</div>
+          </div>
+          <div class="elderly-figure">
+            <div class="figure-head"></div>
+            <div class="figure-body"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ───────────────── APP SHELL ───────────────── -->
+  <div id="app-shell" class="page">
+
+    <!-- Top Bar -->
+    <header class="app-header">
+      <div class="logo">Evoca</div>
+      <div class="header-right">
+        <div class="avatar-circle" onclick="navigate('profile')">ZN</div>
+      </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <nav>
+        <a class="nav-item active" onclick="navigate('profile')" data-page="profile">
+          <span class="nav-icon">👤</span><span>Profile</span>
+        </a>
+        <a class="nav-item" onclick="navigate('memories')" data-page="memories">
+          <span class="nav-icon">🕐</span><span>Memories</span>
+        </a>
+        <a class="nav-item" onclick="navigate('relationships')" data-page="relationships">
+          <span class="nav-icon">👥</span><span>Relationships</span>
+        </a>
+        <a class="nav-item" onclick="navigate('chatbot')" data-page="chatbot">
+          <span class="nav-icon">💬</span><span>ChatBot</span>
+        </a>
+        <a class="nav-item" onclick="navigate('routine')" data-page="routine">
+          <span class="nav-icon">📋</span><span>Routine</span>
+        </a>
+        <a class="nav-item" onclick="navigate('medications')" data-page="medications">
+          <span class="nav-icon">💊</span><span>Meds</span>
+        </a>
+        <a class="nav-item" onclick="navigate('emergency')" data-page="emergency">
+          <span class="nav-icon">🚨</span><span>Emergency</span>
+        </a>
+        <a class="nav-item" onclick="navigate('settings')" data-page="settings">
+          <span class="nav-icon">⚙️</span><span>Settings</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="demo-btn" onclick="showDemo()">🎬 Demo Video</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- ═══════════ PROFILE PAGE ═══════════ -->
+      <section id="page-profile" class="content-page active">
+        <div class="profile-grid">
+          <!-- Profile Card -->
+          <div class="card profile-card">
+            <div class="profile-avatar-lg">ZN</div>
+            <div class="profile-info">
+              <h2>Zeph Nikhil</h2>
+              <p class="role">Software Developer based in Hyderabad. Passionate about AI and ML Systems.</p>
+              <div class="contact-details">
+                <p><strong>Email:</strong> zeph.nikhil@dev.com</p>
+                <p><strong>Phone:</strong> +1-234-567-8900</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Medical Card -->
+          <div class="card medical-card">
+            <h3 class="card-title">Medical Conditions</h3>
+            <ul class="medical-list">
+              <li><span class="med-dot red"></span>Alzheimer's disease – affects memory and cognitive functions.</li>
+              <li><span class="med-dot orange"></span>High blood pressure – requires regular monitoring and medication.</li>
+              <li><span class="med-dot yellow"></span>Heart condition – needs medication and periodic check-ups.</li>
+              <li><span class="med-dot blue"></span>Type II Diabetes – needs insulin.</li>
+            </ul>
+            <button class="link-btn" onclick="showMedicalModal()">See more...</button>
+          </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="stats-row">
+          <div class="stat-card">
+  <span class="stat-number" id="stat-memories">0</span>
+  <span class="stat-label">Memories Saved</span>
+</div>
+<div class="stat-card">
+  <span class="stat-number" id="stat-people">0</span>
+  <span class="stat-label">People</span>
+</div>
+          <div class="stat-card">
+            <span class="stat-number">24</span>
+            <span class="stat-label">Conversations</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">3</span>
+            <span class="stat-label">Medications</span>
+          </div>
+        </div>
+
+        <!-- Memories Preview -->
+        <div class="section-header">
+          <h2>Memories</h2>
+        </div>
+        <div class="memory-grid-3" id="profile-memories-grid">
+        <p style="color:#aaa;padding:16px">Loading...</p>
+        </div>
+        <button class="btn-outline full-width" onclick="navigate('memories')">View more memories</button>
+
+        <!-- People Preview -->
+        <div class="section-header">
+          <h2>People</h2>
+        </div>
+        <div class="people-row" id="profile-people-row">
+        <p style="color:#aaa">Loading...</p>
+        </div>
+        <button class="btn-outline full-width" onclick="navigate('relationships')">View people</button>
+
+        <!-- Add Memory CTA -->
+        <div class="add-memory-cta">
+          <h3>Capture a new memory</h3>
+          <p>Save moments before they fade. Photos, voice notes, or just words.</p>
+          <div class="cta-btns">
+            <button class="btn-primary" onclick="navigate('add-memory')">📸 Add Memory</button>
+            <button class="btn-secondary" onclick="navigate('chatbot')">💬 Talk to EVOCA</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════ MEMORIES PAGE ═══════════ -->
+      <section id="page-memories" class="content-page">
+        <div class="page-header">
+          <h1>Memories</h1>
+          <button class="btn-primary sm" onclick="navigate('add-memory')">+ Add Memory</button>
+        </div>
+
+        <div class="search-bar">
+          <input type="text" placeholder="🔍  Search your memories..." oninput="filterMemories(this.value)" />
+        </div>
+
+        <div class="memory-grid" id="memories-grid">
+          <!-- Cards injected by JS -->
+        </div>
+      </section>
+
+      <!-- ═══════════ ADD MEMORY PAGE ═══════════ -->
+      <section id="page-add-memory" class="content-page">
+        <div class="page-header">
+          <button class="back-btn" onclick="navigate('memories')">← Back</button>
+          <h1>Add a Memory</h1>
+        </div>
+        <div class="add-memory-form card">
+          <div class="upload-area" id="upload-area" onclick="triggerUpload()">
+            <input type="file" id="photo-input" accept="image/*" style="display:none" onchange="handleUpload(event)"/>
+            <div class="upload-icon">📷</div>
+            <p>Click to upload a photo or drag & drop</p>
+            <span>PNG, JPG up to 10MB</span>
+          </div>
+          <div id="upload-preview" class="upload-preview hidden"></div>
+          <div id="face-result" class="face-result hidden"></div>
+
+          <div class="form-row">
+            <label>Memory Title</label>
+            <input type="text" id="memory-title" placeholder="e.g. Trip to Paris" />
+          </div>
+          <div class="form-row">
+            <label>Description</label>
+            <textarea id="memory-desc" rows="4" placeholder="Describe this memory in your own words..."></textarea>
+          </div>
+          <div class="form-row">
+            <label>Date</label>
+            <input type="date" id="memory-date" />
+          </div>
+          <div class="form-row">
+            <label>Voice Note</label>
+            <div class="voice-row">
+              <button class="voice-btn" id="voice-btn" onclick="toggleVoice()">🎙️ Record Voice Note</button>
+              <span id="voice-status"></span>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn-primary" onclick="saveMemory()">💾 Save Memory</button>
+            <button class="btn-secondary" onclick="navigate('memories')">Cancel</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════ RELATIONSHIPS PAGE ═══════════ -->
+      <section id="page-relationships" class="content-page">
+        <div class="page-header">
+          <h1>Relationships</h1>
+          <button class="btn-primary sm" onclick="showAddPersonModal()">+ Add Person</button>
+        </div>
+
+        <div class="relationships-list" id="relationships-list">
+          <!-- Injected by JS -->
+        </div>
+      </section>
+
+      <!-- ═══════════ CHATBOT PAGE ═══════════ -->
+      <section id="page-chatbot" class="content-page chatbot-page">
+        <div class="chat-header-area">
+          <div class="chat-logo">ev<span>oc</span>a</div>
+          <p>This is the beginning of this chat.</p>
+        </div>
+
+        <div class="chat-messages" id="chat-messages">
+          <div class="chat-bubble bot-bubble">
+            <div class="bubble-avatar">MA</div>
+            <div class="bubble-content">Ask me anything 😊</div>
+          </div>
+        </div>
+
+        <div class="chat-suggestions" id="chat-suggestions">
+          <button class="suggestion-chip" onclick="sendSuggestion('Who am I?')">Who am I?</button>
+          <button class="suggestion-chip" onclick="sendSuggestion('Tell me about my family')">Tell me about my family</button>
+          <button class="suggestion-chip" onclick="sendSuggestion('What did I do yesterday?')">What did I do yesterday?</button>
+          <button class="suggestion-chip" onclick="sendSuggestion('What are my medications?')">My medications</button>
+        </div>
+
+        <div class="chat-input-bar">
+          <button class="mic-btn" onclick="toggleChatVoice()" title="Voice input">🎙️</button>
+          <input type="text" id="chat-input" placeholder="Enter prompt here..." onkeydown="handleChatKey(event)" />
+          <button class="send-btn" onclick="sendChat()">›</button>
+        </div>
+      </section>
+
+      <!-- ═══════════ DAILY ROUTINE PAGE ═══════════ -->
+      <section id="page-routine" class="content-page">
+        <div class="page-header">
+          <h1>Daily Routine</h1>
+          <button class="btn-primary sm" onclick="showAddRoutineModal()">+ Add Task</button>
+        </div>
+        <div class="routine-blocks" id="routine-blocks">
+          <div class="routine-block card">
+            <h3>🌅 Morning</h3>
+            <div class="routine-items" id="routine-morning"><p style="color:#aaa">Loading...</p></div>
+          </div>
+          <div class="routine-block card">
+            <h3>☀️ Afternoon</h3>
+            <div class="routine-items" id="routine-afternoon"><p style="color:#aaa">Loading...</p></div>
+          </div>
+          <div class="routine-block card">
+            <h3>🌇 Evening</h3>
+            <div class="routine-items" id="routine-evening"><p style="color:#aaa">Loading...</p></div>
+          </div>
+          <div class="routine-block card">
+            <h3>🌙 Night</h3>
+            <div class="routine-items" id="routine-night"><p style="color:#aaa">Loading...</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════ MEDICATIONS PAGE ═══════════ -->
+      <section id="page-medications" class="content-page">
+        <div class="page-header">
+          <h1>Medications</h1>
+          <button class="btn-primary sm" onclick="showAddMedModal()">+ Add Medication</button>
+        </div>
+        <div class="meds-list" id="meds-list">
+          <p style="color:#aaa;padding:20px">Loading...</p>
+        </div>
+      </section>
+
+      <!-- ═══════════ EMERGENCY CONTACTS PAGE ═══════════ -->
+      <section id="page-emergency" class="content-page">
+        <div class="page-header">
+          <h1>Emergency Contacts</h1>
+          <button class="btn-primary sm" onclick="showAddEmergencyModal()">+ Add Contact</button>
+        </div>
+        <div class="emergency-list" id="emergency-list">
+          <p style="color:#aaa;padding:20px">Loading...</p>
+        </div>
+      </section>
+
+      <!-- ═══════════ SETTINGS PAGE ═══════════ -->
+      <section id="page-settings" class="content-page">
+        <div class="page-header">
+          <h1>Settings</h1>
+        </div>
+        <div class="settings-grid">
+          <div class="card">
+            <h3 class="card-title">About EVOCA</h3>
+            <p style="color:#666;font-size:14px;line-height:1.8">
+              EVOCA is an AI-powered memory assistant for Alzheimer's patients.
+              Preserves memories through text, images, and voice — all processed locally.
+            </p>
+            <div style="background:#f8f4ef;border-radius:10px;padding:16px;font-size:13px;line-height:2;margin-top:16px">
+              📝 Text → <strong>Sentence Transformers</strong> → Embedding<br>
+              🖼️ Image → <strong>BLIP</strong> → Caption → Embedding<br>
+              🎤 Audio → <strong>Whisper</strong> → Transcript → Embedding<br>
+              💬 Query → <strong>FAISS</strong> → <strong>TinyLLaMA</strong> → Answer
+            </div>
+            <p style="font-size:12px;color:#999;margin-top:12px">🔒 100% local. Privacy-first.</p>
+          </div>
+          <div class="card">
+            <h3 class="card-title">Profile</h3>
+            <p style="color:#666;font-size:14px">Profile information is managed by caregivers via the backend.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+  <!-- ───────────────── MODALS ───────────────── -->
+  <div id="modal-overlay" class="modal-overlay hidden" onclick="closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

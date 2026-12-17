@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+venv*/
+.venv/
+env/
+.env
+
+# Runtime data: memories, FAISS index, uploaded images
+data/*
+!data/.gitkeep
+*.db
+*.sqlite3
+*.index
+
+# Frontend
+node_modules/
+dist/
+.vite/
+
+# OS / editor
+Thumbs.db
+.vscode/
